@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa te trajo algo</title>
+<meta name="description" content="Abre el regalo: adentro hay 1 o 2 sellos.">
+<meta name="theme-color" content="#0f5f54">
+<meta property="og:title" content="Santa te trajo algo">
+<meta property="og:description" content="Abre el regalo: adentro hay 1 o 2 sellos.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f2b632' d='M4 13h24v16H4z'/><path fill='%23d8262c' d='M13 9h6v20h-6zM16 9C10 0 4 6 16 9c12-3 6-9 0 0z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Paisaje -->
+<svg class="paisaje" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <g id="pino">
+      <path d="M-7 0h15l-2-34h-11z" fill="#5b3a29"/>
+      <path d="M2-262-40-178l17-5-39 65 21-6-35 78 25-7-11 31 60-9 66 8-14-32 27 6-39-77 22 5-41-64 19 5z"/>
+    </g>
+    <g id="casa">
+      <path d="M0 0v-62h92V0z" fill="#b21f2d"/>
+      <path d="M-12-58 44-112l60 52-10 8-49-41-48 43z" fill="#f4f7f4"/>
+      <path d="M-2-60 45-96l47 38z" fill="#b21f2d"/>
+      <path d="M68-92v-32h14v44z" fill="#7c1620"/>
+      <path d="M14-46h20v21H14zM58-45h20v20H58zM39 0v-30l15-1V0z" fill="#f2b632"/>
+    </g>
+  </defs>
+  <path d="M0 610C150 540 300 560 470 600S800 520 980 560s300 40 460-20v360H0z" fill="#1b7768"/>
+  <g fill="#0a473f">
+    <use href="#pino" x="60" y="650"/><use href="#pino" transform="translate(150 660) scale(.75)"/>
+    <use href="#pino" transform="translate(255 665) scale(1.15)"/><use href="#pino" transform="translate(395 668) scale(.8)"/>
+    <use href="#pino" transform="translate(556 655) scale(.95)"/><use href="#pino" transform="translate(650 650) scale(.7)"/>
+    <use href="#pino" transform="translate(850 640) scale(.85)"/><use href="#pino" transform="translate(930 645) scale(1.1)"/>
+    <use href="#pino" transform="translate(1230 650) scale(.9)"/><use href="#pino" transform="translate(1330 655) scale(1.25)"/>
+    <use href="#pino" transform="translate(1420 660) scale(.8)"/>
+  </g>
+  <path d="M0 655c190-50 370-20 560 5s300-45 480-42 280 50 400 20v262H0z" fill="#c3dcd5"/>
+  <use href="#casa" transform="translate(640 668)"/><use href="#casa" transform="translate(872 655) scale(.6)"/>
+  <use href="#casa" transform="translate(1290 662) scale(.85)"/>
+  <path d="M0 735c230-70 420-40 640-30s420-50 800 5v190H0z" fill="#f4f7f4"/>
+</svg>
+
+<!-- Foquitos: cada uno es una nota -->
+<div class="luces" role="group" aria-label="Luces musicales">
+  <svg class="cable" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0"/></svg>
+</div>
+
+<main>
+  <div class="texto">
+    <h1 tabindex="-1">Santa te trajo algo</h1>
+    <p>Adentro hay 1 o 2 sellos.<br>Se decide justo cuando lo abres.</p>
+  </div>
+
+  <svg class="escena" viewBox="0 0 520 620" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <defs>
+      <mask id="perforado" maskUnits="userSpaceOnUse" x="0" y="0" width="196" height="252">
+        <path d="M0 0h196v252H0z" fill="#fff"/>
+        <path d="M0 0h196v252H0z" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 14"/>
+      </mask>
+      <path id="arco" d="M-33 0a33 33 0 0 1 66 0"/>
+
+      <g id="reno">
+        <path d="M16 16h164v180H16z" fill="#f2b632"/>
+        <g fill="none" stroke="#5b3a29" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 92C64 78 52 62 50 34M55 60 34 50M66 78 42 80M116 92c16-14 28-30 30-58M141 60l21-10M130 78l24 2"/>
+        </g>
+        <path d="M72 106c-20-14-38-10-44 0 12 14 30 18 46 14zM124 106c20-14 38-10 44 0-12 14-30 18-46 14z" fill="#8a5a3c"/>
+        <path d="M98 84c26 0 36 18 33 44-2 22-8 54-33 54s-31-32-33-54c-3-26 7-44 33-44z" fill="#8a5a3c"/>
+        <path d="M98 136c16 0 23 12 21 25-2 14-10 21-21 21s-19-7-21-21c-2-13 5-25 21-25z" fill="#f0cfa4"/>
+        <circle cx="84" cy="119" r="5" fill="#241a15"/><circle cx="112" cy="119" r="5" fill="#241a15"/>
+        <ellipse cx="98" cy="146" rx="14" ry="11" fill="#d8262c"/>
+        <path d="M89 168q9 7 18 0" fill="none" stroke="#5b3a29" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <g id="nieve">
+        <path d="M16 16h164v180H16z" fill="#d8262c"/>
+        <path d="M16 168c50-18 110-16 164-2v30H16z" fill="#c3dcd5"/>
+        <path d="M62 138 30 112m8 7-2-13m98 32 32-26m-8 7 3-13" fill="none" stroke="#5b3a29" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="98" cy="150" r="38" fill="#fff"/><circle cx="98" cy="92" r="27" fill="#fff"/>
+        <path d="M66 72c20-7 44-7 64-1l-1 7c-20-5-43-5-63 1zM77 68l-2-36c15-4 31-4 46-1l-2 36z" fill="#12332e"/>
+        <path d="M76 61l-1-11c15-4 31-3 45-1l-1 11c-14-3-29-3-43 1z" fill="#f2b632"/>
+        <circle cx="88" cy="89" r="3.6" fill="#12332e"/><circle cx="109" cy="89" r="3.6" fill="#12332e"/>
+        <path d="m98 94 27 8-27 5z" fill="#ee7b22"/>
+        <path d="M73 110c16 10 35 10 51-1l3 12c-8 4-15 6-22 7l7 32-16 3-5-34c-8 0-15-2-21-6z" fill="#15806d"/>
+        <circle cx="84" cy="146" r="4" fill="#12332e"/><circle cx="84" cy="164" r="4" fill="#12332e"/>
+      </g>
+
+      <g id="arbol">
+        <path d="M16 16h164v180H16z" fill="#f3a9a0"/>
+        <path d="M16 172c60-12 110-8 164 2v22H16z" fill="#fff"/>
+        <path d="M90 186v-22h17v22z" fill="#5b3a29"/>
+        <path d="M98 46 70 88l12-3-28 40 15-4-27 46c36 8 76 8 113 0l-28-46 15 3-29-39 12 3z" fill="#15806d"/>
+        <path d="M74 106c18 4 34 0 46-10M60 144c26 6 54 2 76-12" fill="none" stroke="#f2b632" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#d8262c"><circle cx="97" cy="84" r="6"/><circle cx="84" cy="124" r="7"/><circle cx="118" cy="120" r="6"/><circle cx="70" cy="159" r="6"/><circle cx="104" cy="157" r="7"/><circle cx="134" cy="156" r="6"/></g>
+        <path d="m98 24 6 13 14 1-11 10 4 14-13-8-13 8 4-14-11-10 14-1z" fill="#f2b632"/>
+      </g>
+    </defs>
+
+    <!-- Santa -->
+    <path d="M104 620c-12-178 40-292 156-292s170 112 156 292z" fill="#d8262c"/>
+    <path d="M150 410c-34 40-40 90-18 132M370 410c34 40 40 90 18 132" fill="none" stroke="#b21f2d" stroke-width="62" stroke-linecap="round"/>
+    <g class="cabeza">
+      <path d="M163 206c-26 84-6 154 28 180 5 26 33 36 48 22 8 22 36 22 43 0 17 14 44 2 48-22 34-27 54-96 27-180z" fill="#dfe9e5"/>
+      <path d="M178 186h164v52c0 42-36 62-82 62s-82-20-82-62z" fill="#f4bd9c"/>
+      <circle cx="200" cy="250" r="17" fill="#ec8f7c"/><circle cx="320" cy="250" r="17" fill="#ec8f7c"/>
+      <ellipse class="boca" cx="260" cy="296" rx="17" ry="8" fill="#7c1620"/>
+      <path d="M260 264c-27-15-61-2-78 25-5 8-16 8-22 3 10 24 70 24 100-10 30 34 90 34 100 10-6 5-17 5-22-3-17-27-51-40-78-25z" fill="#fff"/>
+      <ellipse cx="260" cy="250" rx="19" ry="15" fill="#e2705c"/>
+      <g class="ojos">
+        <circle cx="226" cy="228" r="13" fill="#fff"/><circle cx="294" cy="228" r="13" fill="#fff"/>
+        <g class="pupilas" fill="#241a15"><circle cx="226" cy="228" r="7"/><circle cx="294" cy="228" r="7"/></g>
+      </g>
+      <path class="cejas" d="M206 211q17-13 35-5M279 206q18-8 35 5" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+      <path d="M166 182C168 92 226 44 302 50c72 6 116 54 126 124-24-30-54-40-80-32 8 14 8 26 8 40z" fill="#d8262c"/>
+      <path d="M348 142c-12-22-30-36-52-42 26 16 38 46 40 82h20c0-14 0-26-8-40z" fill="#b21f2d"/>
+      <path d="M160 166c60-12 140-12 200 0 24 4 24 40 0 42-62-8-138-8-200 0-24-2-24-38 0-42z" fill="#fff"/>
+      <circle cx="429" cy="184" r="25" fill="#fff"/>
+    </g>
+
+    <!-- Regalo -->
+    <g class="regalo">
+      <path d="M156 446h208v30H156z" fill="#6b4208"/>
+      <path d="m150 452 221-2-7 160-206 2z" fill="#f2b632"/>
+      <g fill="#fff6df"><path d="m186 476 4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1zM196 548l4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1zM330 486l4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1zM318 556l4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1z"/></g>
+      <path d="m241 451 40-1-2 160h-37z" fill="#15806d"/>
+      <g class="tapa">
+        <path d="m138 414 245-3 2 42-246 3z" fill="#f7c654"/>
+        <path d="m240 413 42-1v43l-41 1z" fill="#15806d"/>
+        <path d="M260 412c-18-40-72-58-84-34-10 24 44 38 84 34zM262 412c16-42 70-62 84-38 12 24-42 40-84 38z" fill="#15806d"/>
+        <path d="M250 408c-14-16-42-26-52-18-4 10 28 18 52 18zM272 408c14-18 42-28 51-20 4 10-27 20-51 20z" fill="#0a473f"/>
+        <path d="M246 396c10-6 21-6 30 0l2 18c-11 6-22 6-33 0z" fill="#1b9a83"/>
+      </g>
+    </g>
+    <g class="manos">
+      <path d="M118 530c4-24 40-30 56-12 10 14 22 18 22 28-2 14-22 10-30 8-18 14-52 4-48-24zM402 530c-4-24-40-30-56-12-10 14-22 18-22 28 2 14 22 10 30 8 18 14 52 4 48-24z" fill="#0a473f"/>
+      <path d="M96 506c18 14 42 18 62 8l-4 24c-20 8-44 4-62-8zM424 506c-18 14-42 18-62 8l4 24c20 8 44 4 62-8z" fill="#fff"/>
+    </g>
+    <path d="M-60 640c90-50 180-42 320-46s230 2 330 46z" fill="#f4f7f4"/>
+
+    <g id="sellos"></g>
+  </svg>
+
+  <button class="abrir" type="button">Abrir regalo de Santa</button>
+</main>
+
+<button class="sonido" type="button" aria-pressed="true">Sonido: sí</button>
+<canvas aria-hidden="true"></canvas>
+<noscript><p class="sinjs">Activa JavaScript para abrir tu regalo.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,182 @@
+:root {
+  --noche: #0f5f54;
+  --tinta: #12332e;
+  --papel: #fff6df;
+  --rojo: #d8262c;
+  --rojo-oscuro: #b21f2d;
+  --mostaza: #f2b632;
+  --comba: 56px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--noche);
+  color: var(--papel);
+  font: 300 1.5rem/1.25 "Londrina Solid", "Arial Narrow", sans-serif;
+}
+
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 4px; }
+
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.paisaje { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- Luces ---------- */
+.luces { position: absolute; inset: 0 0 auto; z-index: 1; display: flex; }
+.cable { position: absolute; width: 100%; height: var(--comba); overflow: visible; pointer-events: none; }
+.cable path { fill: none; stroke: #08332d; stroke-width: 3; vector-effect: non-scaling-stroke; }
+
+.foco {
+  flex: 1;
+  height: 60px;
+  padding: 0;
+  margin-top: calc(var(--y) * var(--comba) - 4px);
+  transform-origin: 50% 0;
+}
+.foco svg { height: 100%; overflow: visible; }
+.foco .vidrio { fill: var(--color); }
+.foco .halo { fill: var(--color); opacity: .18; transform-box: fill-box; transform-origin: center; transition: opacity .5s, transform .5s; }
+.foco:hover .halo { opacity: .35; }
+.foco.suena { animation: columpio .6s ease-out; }
+.foco.suena .halo { opacity: .6; transform: scale(1.45); transition-duration: .05s; }
+@keyframes columpio { 25% { transform: rotate(14deg); } 60% { transform: rotate(-8deg); } }
+
+/* ---------- Composición ---------- */
+main {
+  position: relative;
+  overflow: hidden; /* la escena se sale a los lados y en celular ensancharía la página */
+  display: grid;
+  grid-template-rows: auto minmax(300px, 1fr) auto;
+  justify-items: center;
+  height: 100svh;
+  min-height: 600px;
+  padding: 124px 20px 64px;
+  text-align: center;
+}
+
+h1 { font-weight: 900; font-size: clamp(3.25rem, 15vw, 4.5rem); line-height: .88; text-wrap: balance; }
+/* recibe el foco solo para que el lector de pantalla anuncie el resultado */
+h1:focus-visible { outline: none; }
+/* por encima de la nieve, para que no ensucie la lectura */
+.texto { position: relative; z-index: 1; }
+.texto p { margin-top: .75rem; }
+
+.escena { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+
+.abrir {
+  --etiqueta: polygon(0 50%, 30px 3%, 99% 0, 100% 96%, 31px 100%);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: min(100%, 430px);
+  margin-top: 8px;
+  padding: 24px 20px 27px 56px;
+  background: var(--mostaza);
+  color: #fff;
+  font-size: clamp(1.6rem, 8vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  /* etiqueta de regalo, recortada a mano */
+  clip-path: var(--etiqueta);
+  transform: rotate(-1.5deg);
+  transition: transform .2s;
+  animation: llamar 3.2s ease-in-out 1s infinite;
+}
+.abrir::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 6px 9px;
+  z-index: -1;
+  clip-path: var(--etiqueta);
+  background: radial-gradient(circle at 27px 50%, var(--papel) 8px, var(--rojo) 8.5px);
+  transition: filter .2s;
+}
+.abrir:hover, .abrir:focus-visible { animation: none; transform: rotate(1deg) scale(1.04); }
+.abrir:hover::before { filter: brightness(.88); }
+.abrir:active { animation: none; transform: scale(.95); }
+/* clip-path recorta el outline */
+.abrir:focus-visible { outline: 0; text-decoration: underline 3px; text-underline-offset: 5px; }
+@keyframes llamar {
+  0%, 60%, 100% { transform: rotate(-1.5deg); }
+  68% { transform: rotate(2deg) scale(1.05); }
+  76% { transform: rotate(-3.5deg) scale(1.05); }
+  84% { transform: rotate(2deg) scale(1.05); }
+  92% { transform: rotate(-2.5deg) scale(1.02); }
+}
+
+.sonido { position: fixed; right: 12px; bottom: 8px; z-index: 1; padding: 10px; color: var(--tinta); font-size: 1.125rem; font-weight: 400; }
+.sinjs { position: fixed; inset: auto 0 0; padding: 16px; background: var(--rojo); text-align: center; }
+
+@media (max-height: 640px) and (orientation: portrait) {
+  main { grid-template-rows: auto minmax(220px, 1fr) auto; min-height: 540px; padding: 104px 12px 44px; }
+  h1 { font-size: 2.75rem; }
+  .texto p { margin-top: .25rem; font-size: 1.125rem; }
+}
+
+@media (min-width: 640px) and (orientation: landscape) {
+  main {
+    grid-template: 1fr auto auto 1.3fr / 1.1fr 1fr;
+    column-gap: 2vw;
+    justify-items: start;
+    min-height: 360px;
+    padding: clamp(88px, 12vh, 110px) 5vw 6vh 8vw;
+    text-align: left;
+  }
+  .texto { grid-area: 2 / 1; }
+  .abrir { grid-area: 3 / 1; margin-top: clamp(.75rem, 3.5vh, 2rem); width: auto; padding-right: 36px; padding-left: 66px; font-size: clamp(1.75rem, 5.5vh, 3rem); }
+  .escena { grid-area: 1 / 2 / -1 / 3; }
+  h1 { font-size: clamp(3.5rem, min(9.5vw, 19vh), 10.5rem); }
+  .texto p { margin-top: clamp(.5rem, 2vh, 1.25rem); font-size: clamp(1.125rem, 4.5vh, 1.875rem); }
+}
+
+/* celular en horizontal: el texto tiene que quedar sobre el cielo, no sobre la nieve */
+@media (min-width: 640px) and (max-height: 480px) and (orientation: landscape) {
+  main { grid-template-rows: 0 auto auto 1fr; }
+  h1 { font-size: 2.5rem; white-space: nowrap; }
+  .abrir { margin-top: 1.25rem; padding-block: 18px 21px; }
+}
+
+/* ---------- Santa y el regalo ---------- */
+.escena g, .escena .boca, .escena .cejas { transform-box: fill-box; transform-origin: center; }
+.cabeza { animation: respira 4s ease-in-out infinite alternate; }
+.ojos { animation: parpadeo 5s infinite; }
+.pupilas { transform: translate(var(--ojo-x, 0), var(--ojo-y, 0)); }
+.cejas, .boca { transition: transform .3s; }
+.regalo { cursor: pointer; }
+.escena .regalo { transform-origin: 50% 100%; }
+.regalo:hover { animation: agitar .5s; }
+.abriendo .regalo { animation: agitar .35s 2; }
+.abierto .regalo { cursor: default; animation: none; }
+.abierto .cejas { transform: translateY(-9px); }
+.abierto .boca { transform: translateY(9px) scale(1.15, 2.4); }
+.abierto .tapa { animation: volar 1.3s cubic-bezier(.3, .6, .6, 1) both; }
+
+@keyframes respira { to { transform: translateY(4px) rotate(1deg); } }
+@keyframes parpadeo { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+@keyframes agitar { 20% { transform: rotate(-3deg); } 45% { transform: rotate(3deg) translateY(-5px); } 70% { transform: rotate(-2deg); } }
+@keyframes volar {
+  45% { transform: translate(-190px, -430px) rotate(-150deg); opacity: 1; }
+  100% { transform: translate(-380px, 260px) rotate(-340deg); opacity: 0; }
+}
+
+/* ---------- Sellos ---------- */
+.escena .sello { transform-box: view-box; transform-origin: 0 0; animation: salir 1.1s cubic-bezier(.25, .7, .3, 1) both; }
+.sello text { font-weight: 900; fill: var(--tinta); }
+.escena .matasellos { animation: golpe .22s ease-in both; animation-delay: var(--golpe); }
+.matasellos text { font-size: 13px; font-weight: 400; text-anchor: middle; letter-spacing: .06em; }
+
+@keyframes salir {
+  0% { transform: translate(240px, 440px) scale(.15); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(var(--x), 60px) rotate(calc(var(--giro) * -3)) scale(.9); }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--giro)) scale(var(--escala)); }
+}
+@keyframes golpe { from { transform: scale(2.6); opacity: 0; } to { transform: none; opacity: .85; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
