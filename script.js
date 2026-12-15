@@ -169,7 +169,7 @@ async function abrir() {
   if (abierto) return;
   abierto = true;
 
-  const cantidad = Math.random() < .5 ? 1 : 2;
+  const cantidad = Math.random() < .8 ? 1 : 2;
   const primero = Math.floor(Math.random() * DIBUJOS.length);
   const fecha = new Date();
 
